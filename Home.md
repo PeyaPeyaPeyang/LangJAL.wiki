@@ -1,6 +1,6 @@
-# Welcome to the Javasm Wiki
+# Welcome to the Java Assembly Language Wiki
 
-**Javasm** is the IntelliJ IDEA plugin for **JAL (Java Assembly Language)** — a modern, debuggable, and developer-friendly JVM assembly language.
+**JAL (Java Assembly Language)** is a modern, debuggable, and developer-friendly JVM assembly language.
 
 JAL was designed as a full replacement for the abandoned [Jasmin](https://jasmin.sourceforge.net/) project, offering a cleaner syntax, better error handling, and built-in support for modern Java bytecode. Javasm brings JAL into IntelliJ IDEA with full editor and debugger integration.
 
@@ -38,14 +38,14 @@ If you're using JAL, **Javasm is the toolchain frontend** you want.
 
 Why switch from Jasmin?
 
-| Feature | Jasmin | JAL + Javasm |
-|--------|--------|---------------|
-| Actively maintained | ❌ | ✅ |
-| IDE integration | ❌ | ✅ IntelliJ support |
-| Modern JVM support | ❌ | ✅ (supports new bytecodes) |
-| Debugging support | ❌ | ✅ Breakpoints, stepping, stack |
-| Clear syntax & docs | ⚠️ | ✅ |
-| Extensible | ❌ | ✅ (planned macro system) |
+| Feature             | Jasmin | JAL + Javasm                   |
+|---------------------|--------|--------------------------------|
+| Actively maintained | ❌      | ✅                              |
+| IDE integration     | ❌      | ✅ IntelliJ support             |
+| Modern JVM support  | ❌      | ✅ (supports new bytecodes)     |
+| Debugging support   | ❌      | ✅ Breakpoints, stepping, stack |
+| Clear syntax & docs | ⚠️     | ✅                              |
+| Extensible          | ❌      | ✅ (planned macro system)       |
 
 ---
 
@@ -61,11 +61,74 @@ Why switch from Jasmin?
 
 ## 🔧 Getting Started
 
-1. Install the **Javasm** plugin from IntelliJ Marketplace.
-2. Write `.jal` files using the JAL syntax.
-3. Run and debug them like standard Java programs — but at the bytecode level.
+### ― With Javasm Plugin
+
+1. Install the **Javasm** plugin from [IntelliJ Marketplace](https://plugins.jetbrains.com/plugin/27944-javasm).
+2. Create a Java project with IntelliJ IDEA wizard.
+3. Create a JAL Source Directory:
+   - Right-click on the project root → New → Directory
+   - Name it `src/main/jal`
+4. Write `.jal` files using the JAL syntax.
+
+If your `.jal` file contains a valid `main` method, you can run it like a regular Java program.
+To run a JAL file, click the green run icon next to the `main` method.
 
 ---
+
+### ― With JAL CLI Compiler
+
+1. Download the JAL CLI Compiler from [The releases page](https://github.com/PeyaPeyaPeyang/LangJAL/releases)
+   This page contains the latest release of the JAL CLI Compiler named `langjal-<version>.zip`.
+2. Decompress the downloaded file to a directory of your choice.
+3. Add the `bin` directory to your system's PATH environment variable.
+4. Write `.jal` files using the JAL syntax.
+
+Compile JAL files using the JAL CLI compiler:
+```bash
+$ jalc MyProgram.jal
+```
+Or specify multiple JAL files:
+```bash
+$ jalc MyJALFiles
+```
+
+To create a `.jar` file from your compiled JAL files, use the `--output` option:
+```bash
+$ jalc MyProgram.jal --output /path/to/MyProgram.jar
+$ jalc MyJALFiles --output /path/to/MyJALFiles.jar
+```
+
+You can also specify the output directory for the compiled classes:
+```bash
+$ jalc MyProgram.jal --output /path/to/output/directory
+$ jalc MyJALFiles --output /path/to/output/directory
+```
+
+---
+
+### ― With JAL Gradle Plugin
+
+1. Apply the plugin in your `build.gradle`(`.kts`):
+    ```groovy
+    plugins {
+        id 'tokyo.peya.langjal' version '1.0.0'
+    }
+    ```
+    ```kotlin
+     plugins {
+         id("tokyo.peya.langjal") version "1.0.0"
+     }
+    ```
+2. Write your JAL source files in the `src/main/jal` directory.
+3. Build your project using:
+   ```bash
+   ./gradlew build
+   ```
+   or just compile JAL files:
+   ```bash
+   ./gradlew compileJAL
+   ```
+
 
 ## 🤝 Contributing
 
