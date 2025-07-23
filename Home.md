@@ -134,6 +134,15 @@ $ jalc MyJALFiles --output /path/to/output/directory
 
 Contributions to both JAL and the Javasm plugin are welcome. Check out the [GitHub repo](../) for issue tracking, discussions, and PR guidelines.
 
+### ❤️ Sister Projects
+
+- [LangJAL](https://github.com/PeyaPeyaPeyang/LangJAL)  
+  The implementation of the JAL language and the development of the JAL CLI compiler.
+- [Javasm IntelliJ Plugin](https://github.com/PeyaPeyaPeyang/Javasm)
+  The plugin that integrates JAL with IntelliJ IDEA.
+- [jal-gradle-plugin](https://github.com/PeyaPeyaPeyang/jal-gradle-plugin)
+  A plugin for using JAL in Gradle projects.
+
 ---
 
 ## ✨ A Modern JVM Assembly Workflow
